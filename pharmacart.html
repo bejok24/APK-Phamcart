@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PharmaCart - Sistem Apotek Kesehatan</title>
+<meta name="claude:search" content="PharmaCart adalah aplikasi apotek: katalog obat, keranjang pembayaran, data pasien, stok, dan riwayat transaksi. Pharmacy point-of-sale and inventory app in Indonesian.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#e3f1ff;--bg2:#e9e6fb;--bg3:#dcf6f5;--card:rgba(255,255,255,.72);--ink:#1f3552;--mut:#5a7090;--blue:#a9d2f7;--blue2:#c3c9f6;--line:#cfe0f3;--on:#123a66}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg1:#0f1d30;--bg2:#1c1c38;--bg3:#0e2a30;--card:rgba(30,48,74,.75);--ink:#e6f1ff;--mut:#a4bbd8;--line:#34507a}}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2) 50%,var(--bg3)) fixed;padding:16px}
+.wrap{max-width:1050px;margin:auto}
+header,h2{background:linear-gradient(115deg,var(--blue),#e4f3ff 45%,var(--blue2));color:var(--on);box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(80,130,190,.18)}
+header{padding:22px;border-radius:22px}
+h1{font-size:1.9rem;font-weight:800}
+h2{font-size:1.1rem;padding:10px 14px;border-radius:12px;margin-bottom:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font-family:inherit;font-size:.9rem;font-weight:600;border:1px solid #fff;border-radius:12px;padding:9px 14px;cursor:pointer;background:linear-gradient(180deg,#e2f2ff,var(--blue));color:var(--on);box-shadow:0 3px 8px rgba(70,120,190,.2)}
+button:hover{filter:brightness(1.05)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5b9bd5}
+nav button.on{background:linear-gradient(180deg,#b9dcfb,var(--blue2));box-shadow:inset 0 2px 6px rgba(40,80,140,.25)}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.item b{font-size:1.02rem}small{color:var(--mut)}
+input,select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+button.hapus{background:#fde2e2;color:#8a1c1c}button:disabled{opacity:.55;cursor:not-allowed}
+.warn{display:none;background:#fff1cc;color:#5c4200;border:1px solid #e8c15a;border-radius:10px;padding:10px 12px;margin-bottom:10px}.warn input{width:auto;margin:0 8px 0 0}
+td button{margin:2px}
+.total{font-size:1.4rem;font-weight:800;margin:12px 0}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--blue);color:var(--on);padding:11px 18px;border-radius:12px;display:none}
+.hero{text-align:center;padding:26px 14px;border-radius:18px;background:linear-gradient(120deg,var(--blue),#eef8ff 40%,var(--blue2));color:var(--on);margin-bottom:14px}
+.logo{width:76px;height:76px;margin:0 auto 10px;border-radius:24px;background:linear-gradient(160deg,#fff,var(--blue));display:grid;place-items:center;font-size:3rem;font-weight:800;box-shadow:0 8px 18px rgba(60,110,180,.3)}
+#profil h3{margin:16px 0 8px}#profil ul,#profil ol{padding-left:20px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>PharmaCart</h1><p>Sistem apotek: katalog obat, keranjang, pasien, stok, dan riwayat transaksi</p></header>
+<nav id="nav"></nav>
+
+<section id="profil"><h2>Profil Aplikasi</h2>
+<div class="hero"><div class="logo" aria-hidden="true">+</div><h1>PharmaCart</h1><p>Belanja obat tercatat, stok terpantau, pasien terlayani</p></div>
+<p>PharmaCart adalah sistem apotek berbasis web yang menyatukan katalog obat, keranjang pembayaran, data pasien, stok, dan riwayat transaksi dalam satu tempat.</p>
+<h3>Tujuan</h3>
+<ul><li>Mempercepat pelayanan transaksi obat.</li><li>Mengurangi kesalahan pencatatan stok.</li><li>Mengingatkan petugas agar obat keras hanya diproses dengan nomor resep.</li></ul>
+<h3>Fitur utama</h3>
+<div class="grid">
+<div class="item"><b>Dashboard</b><small>Ringkasan stok, pasien, transaksi, dan pendapatan.</small></div>
+<div class="item"><b>Katalog dan keranjang</b><small>Pencarian obat dan pembayaran.</small></div>
+<div class="item"><b>Data pasien</b><small>Nama, nomor HP, dan alergi obat.</small></div>
+<div class="item"><b>Stok dan riwayat</b><small>Tambah obat, isi stok, dan lihat transaksi.</small></div></div>
+<h3>Alur penggunaan</h3>
+<ol><li>Daftarkan pasien.</li><li>Pilih obat dari katalog.</li><li>Periksa keranjang, pilih pasien dan metode bayar.</li><li>Bayar, lalu cek riwayat.</li></ol>
+<h3>Teknologi</h3><p>HTML, CSS, JavaScript, dan penyimpanan lokal browser.</p>
+<h3>Pengembang</h3>
+<div class="item"><b>M Fajri Gilang Ramadhan</b><small>NIM 255920109016</small><small>S1 Teknologi Informasi</small></div>
+</section>
+
+<section id="dashboard"><h2>Dashboard</h2><div class="grid" id="stats"></div></section>
+
+<section id="katalog"><h2>Katalog Obat</h2>
+<input id="cari" placeholder="Cari nama atau kategori obat" oninput="render()">
+<div class="grid" id="produk"></div></section>
+
+<section id="keranjang"><h2>Keranjang dan Pembayaran</h2>
+<div class="scroll" id="isiCart"></div><div class="total" id="total"></div>
+<select id="pasien" aria-label="Pasien" onchange="cekAlergi()"></select>
+<label class="warn" id="alergi"></label>
+<input id="resep" placeholder="Nomor resep dokter (wajib untuk obat keras)">
+<select id="metode"><option>Tunai</option><option>QRIS</option><option>Transfer Bank</option><option>BPJS / Asuransi</option></select>
+<button onclick="bayar()">Bayar sekarang</button></section>
+
+<section id="pasienHal"><h2>Data Pasien</h2>
+<form onsubmit="tambahPasien(event)">
+<input id="pNama" placeholder="Nama pasien" required>
+<input id="pHp" placeholder="Nomor HP" required>
+<input id="pAlergi" placeholder="Alergi obat (kosongkan jika tidak ada)">
+<button>Simpan pasien</button></form>
+<div class="scroll" id="listPasien"></div></section>
+
+<section id="stok"><h2>Kelola Stok Obat</h2>
+<form onsubmit="tambahObat(event)">
+<input id="oNama" placeholder="Nama obat" required>
+<input id="oKat" placeholder="Kategori" required>
+<input id="oHarga" type="number" min="1" placeholder="Harga (Rp)" required>
+<input id="oStok" type="number" min="0" placeholder="Stok" required>
+<select id="oJenis"><option>Bebas</option><option>Bebas Terbatas</option><option>Keras</option></select>
+<button>Tambah obat</button></form>
+<div class="scroll" id="listStok"></div></section>
+
+<section id="riwayat"><h2>Riwayat Transaksi</h2><div class="scroll" id="listTrx"></div></section>
+</div>
+<div id="msg" role="status"></div>
+
+<script>
+const KEY='pharmacart';
+let db={obat:[
+ {n:'Paracetamol 500 mg',k:'Demam & nyeri',h:6000,s:50,j:'Bebas'},
+ {n:'Antasida Doen',k:'Pencernaan',h:5000,s:40,j:'Bebas'},
+ {n:'Cetirizine 10 mg',k:'Alergi',h:9000,s:30,j:'Bebas Terbatas'},
+ {n:'Vitamin C 500 mg',k:'Vitamin',h:15000,s:60,j:'Bebas'},
+ {n:'Oralit',k:'Pencernaan',h:2000,s:100,j:'Bebas'},
+ {n:'Amoxicillin 500 mg',k:'Antibiotik',h:12000,s:8,j:'Keras'}],
+ pasien:[],trx:[]};
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+let cart={};
+let yakin='';
+const $=id=>document.getElementById(id);
+const rp=n=>'Rp '+n.toLocaleString('id-ID');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const simpan=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+function info(t){$('msg').textContent=t;$('msg').style.display='block';clearTimeout(info.t);info.t=setTimeout(()=>$('msg').style.display='none',2800)}
+const tabel=(head,rows)=>rows.length?`<table><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`:'<p>Belum ada data.</p>';
+
+const menu={profil:'Profil',dashboard:'Dashboard',katalog:'Katalog',keranjang:'Keranjang',pasienHal:'Pasien',stok:'Stok',riwayat:'Riwayat'};
+$('nav').innerHTML=Object.entries(menu).map(([id,l])=>`<button data-h="${id}" onclick="buka('${id}')">${l}</button>`).join('');
+function buka(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.h===id));
+}
+function tambah(i){
+ if((cart[i]||0)>=db.obat[i].s)return info('Stok tidak mencukupi');
+ cart[i]=(cart[i]||0)+1;render();info('Obat masuk keranjang');
+}
+function kurang(i){if(--cart[i]<1)delete cart[i];render()}
+function cekAlergi(){
+ const p=db.pasien[$('pasien').value],a=p&&p.a.trim(),box=$('alergi');
+ const ada=a&&!['-','tidak ada','tidak'].includes(a.toLowerCase());
+ const kunci=ada?$('pasien').value+'|'+Object.keys(cart).join():'';
+ if(box.dataset.k===kunci)return;
+ box.dataset.k=kunci;
+ box.style.display=ada?'block':'none';
+ box.innerHTML=ada?`<b>Perhatian, pasien alergi: ${esc(a)}</b><br><input type="checkbox" id="cekOk">Sudah saya periksa, obat di keranjang aman untuk pasien ini`:'';
+}
+// Klik dua kali untuk menghapus
+function konfirmasi(k){if(yakin===k){yakin='';return true}yakin=k;info('Klik Hapus sekali lagi untuk konfirmasi');setTimeout(()=>{if(yakin===k)yakin=''},3000);return false}
+function hapusObat(i){
+ if(!konfirmasi('o'+i))return;
+ db.obat.splice(i,1);
+ const baru={};Object.keys(cart).map(Number).forEach(k=>{if(k!==i)baru[k>i?k-1:k]=cart[k]});cart=baru;
+ simpan();render();info('Obat dihapus');
+}
+function hapusPasien(i){
+ if(!konfirmasi('p'+i))return;
+ const dipilih=$('pasien').value;
+ db.pasien.splice(i,1);
+ $('pasien').value='';
+ simpan();render();
+ if(dipilih!==''&&+dipilih!==i){$('pasien').value=+dipilih>i?dipilih-1:dipilih;cekAlergi()}
+ info('Pasien dihapus');
+}
+function ubahHarga(i,v){const h=Math.round(+v);if(h>0){db.obat[i].h=h;simpan();info('Harga diperbarui')}render()}
+function bayar(){
+ const ids=Object.keys(cart);
+ if(!ids.length)return info('Keranjang masih kosong');
+ const pas=db.pasien[$('pasien').value];
+ if(!pas)return info('Pilih pasien dulu, tambahkan di menu Pasien');
+ if($('cekOk')&&!$('cekOk').checked)return info('Periksa alergi pasien lalu centang konfirmasi');
+ if(ids.some(i=>cart[i]>db.obat[i].s))return info('Stok tidak mencukupi');
+ const resep=$('resep').value.trim();
+ if(ids.some(i=>db.obat[i].j==='Keras')&&!resep)return info('Obat keras wajib diisi nomor resep');
+ let total=0;
+ const item=ids.map(i=>{const o=db.obat[i];o.s-=cart[i];total+=o.h*cart[i];return o.n+' x'+cart[i]});
+ db.trx.unshift({t:new Date().toLocaleString('id-ID'),p:pas.n,i:item.join(', '),m:$('metode').value,r:resep||'-',total});
+ cart={};$('resep').value='';$('pasien').value='';simpan();render();buka('riwayat');info('Pembayaran berhasil');
+}
+function tambahPasien(e){
+ e.preventDefault();
+ db.pasien.push({n:$('pNama').value,hp:$('pHp').value,a:$('pAlergi').value||'-'});
+ e.target.reset();simpan();render();info('Pasien disimpan');
+}
+function tambahObat(e){
+ e.preventDefault();
+ db.obat.push({n:$('oNama').value,k:$('oKat').value,h:+$('oHarga').value,s:+$('oStok').value,j:$('oJenis').value});
+ e.target.reset();simpan();render();info('Obat ditambahkan');
+}
+function restok(i){db.obat[i].s+=10;simpan();render();info('Stok ditambah 10')}
+function render(){
+ const q=$('cari').value.toLowerCase();
+ $('stats').innerHTML=[['Jenis obat',db.obat.length],['Stok menipis (≤10)',db.obat.filter(o=>o.s<=10).length],['Pasien',db.pasien.length],['Transaksi',db.trx.length],['Pendapatan',rp(db.trx.reduce((a,t)=>a+t.total,0))]]
+  .map(([l,v])=>`<div class="item"><small>${l}</small><div class="total">${v}</div></div>`).join('');
+ $('produk').innerHTML=db.obat.map((o,i)=>(o.n+o.k).toLowerCase().includes(q)?`<div class="item"><b>${esc(o.n)}</b><small>${esc(o.k)}, obat ${o.j.toLowerCase()}</small><span>${rp(o.h)}</span><small>Stok: ${o.s}</small><button onclick="tambah(${i})" ${o.s?'':'disabled'}>${o.s?'Tambah ke keranjang':'Stok habis'}</button></div>`:'').join('')||'<p>Obat tidak ditemukan.</p>';
+ let total=0;
+ $('isiCart').innerHTML=tabel(['Obat','Jumlah','Subtotal','Aksi'],Object.keys(cart).map(i=>{const o=db.obat[i],s=o.h*cart[i];total+=s;return[esc(o.n),cart[i],rp(s),`<button onclick="kurang(${i})">−</button> <button onclick="tambah(${i})">+</button>`]}));
+ $('total').textContent='Total: '+rp(total);
+ const pilih=$('pasien').value;
+ $('pasien').innerHTML='<option value="">Pilih pasien</option>'+db.pasien.map((p,i)=>`<option value="${i}">${esc(p.n)} (${esc(p.hp)})</option>`).join('');
+ $('pasien').value=pilih;
+ $('listPasien').innerHTML=tabel(['Nama','No. HP','Alergi','Aksi'],db.pasien.map((p,i)=>[esc(p.n),esc(p.hp),esc(p.a),`<button class="hapus" onclick="hapusPasien(${i})">Hapus</button>`]));
+ $('listStok').innerHTML=tabel(['Obat','Jenis','Harga','Stok','Aksi'],db.obat.map((o,i)=>[esc(o.n),o.j,`<input type="number" min="1" value="${o.h}" aria-label="Harga ${esc(o.n)}" style="width:110px;margin:0" onchange="ubahHarga(${i},this.value)">`,o.s,`<button onclick="restok(${i})">+10</button><button class="hapus" onclick="hapusObat(${i})">Hapus</button>`]));
+ $('listTrx').innerHTML=tabel(['Waktu','Pasien','Item','Resep','Metode','Total'],db.trx.map(t=>[esc(t.t),esc(t.p),esc(t.i),esc(t.r),esc(t.m),rp(t.total)]));
+ cekAlergi();
+}
+render();buka('profil');
+</script>
+</body>
+</html>
